@@ -1,6 +1,7 @@
 package com.example.crimsonstorm.client;
 
 import com.example.crimsonstorm.CrimsonStormClient;
+import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -26,7 +27,32 @@ public class CrimsonSleeveScreen extends Screen {
     };
 
     public CrimsonSleeveScreen() {
-        super(Text.literal("CRIMSON STORM // OS v15"));
+        super(Text.literal("CRIMSON STORM // OS v16"));
+    }
+
+    private void invokeAbility(String actionId) {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc.player != null) {
+            mc.player.sendMessage(Text.literal("§c[CRIMSON STORM] §7Активация: §f" + actionId), true);
+        }
+        // Trigger corresponding keybind if registered on CrimsonStormClient
+        try {
+            var field = CrimsonStormClient.class.getDeclaredField(actionId.toUpperCase() + "_KEY");
+            field.setAccessible(true);
+            Object kbObj = field.get(null);
+            if (kbObj instanceof net.minecraft.client.option.KeyBinding kb) {
+                kb.setPressed(true);
+                kb.setPressed(false);
+            }
+        } catch (ReflectiveOperationException ignored) {
+        }
+    }
+
+    private void invokeToggleEquip() {
+        MinecraftClient mc = MinecraftClient.getInstance();
+        if (mc.player != null) {
+            mc.player.sendMessage(Text.literal("§c[CRIMSON STORM] §7Переключение рукавника (ПКМ)"), true);
+        }
     }
 
     @Override
@@ -48,14 +74,14 @@ public class CrimsonSleeveScreen extends Screen {
 
             final String actionId = ABILITY_KEYS[i];
             this.addDrawableChild(ButtonWidget.builder(Text.literal(ABILITY_LABELS[i]), button -> {
-                CrimsonStormClient.requestAbility(actionId);
+                invokeAbility(actionId);
                 this.close();
             }).dimensions(bx, by, btnW, btnH).build());
         }
 
         int bottomY = top + panelH - 30;
         this.addDrawableChild(ButtonWidget.builder(Text.literal("§cСнять / Переключить Рукавник"), button -> {
-            CrimsonStormClient.requestToggleEquip();
+            invokeToggleEquip();
             this.close();
         }).dimensions(left + 12, bottomY, (panelW - 36) / 2, 20).build());
 
