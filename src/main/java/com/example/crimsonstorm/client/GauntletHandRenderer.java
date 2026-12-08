@@ -3,7 +3,6 @@ package com.example.crimsonstorm.client;
 import com.example.crimsonstorm.CrimsonStormClient;
 import com.example.crimsonstorm.CrimsonStormMod;
 import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.network.AbstractClientPlayerEntity;
 import net.minecraft.client.render.OverlayTexture;
@@ -22,7 +21,6 @@ public class GauntletHandRenderer {
     private static final ItemStack GAUNTLET_STACK = new ItemStack(CrimsonStormMod.CRIMSON_GAUNTLET);
 
     public static void register() {
-        // 1. Third-person rendering directly over the player's right arm (even when hand is empty!)
         LivingEntityFeatureRendererRegistrationCallback.EVENT.register((entityType, entityRenderer, registrationHelper, context) -> {
             if (entityType == EntityType.PLAYER && entityRenderer.getModel() instanceof PlayerEntityModel<?>) {
                 @SuppressWarnings("unchecked")

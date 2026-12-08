@@ -11,10 +11,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.text.Text;
 
 public class GauntletScreen extends Screen {
-    private float animProgress = 0.0f;
 
     public GauntletScreen() {
-        super(Text.literal("Crimson Storm Gauntlet Interface"));
+        super(Text.literal("Crimson Storm Automail Interface"));
     }
 
     @Override
@@ -24,7 +23,6 @@ public class GauntletScreen extends Screen {
         int left = (this.width - panelW) / 2;
         int top = (this.height - panelH) / 2;
 
-        // Ability quick-cast & info buttons inside the custom GUI
         this.addDrawableChild(ButtonWidget.builder(
                 Text.literal("§4⚡ Алый Рывок §7[Активировать]"),
                 btn -> {
@@ -65,9 +63,8 @@ public class GauntletScreen extends Screen {
                 }
         ).dimensions(left + 125, top + 153, 195, 22).build());
 
-        // Prominent button to unequip the gauntlet from the player's arm
         this.addDrawableChild(ButtonWidget.builder(
-                Text.literal("§c✖ СНЯТЬ ПЕРЧАТКУ С РУКИ"),
+                Text.literal("§c✖ СНЯТЬ АВТОМЕЙЛ С РУКИ"),
                 btn -> {
                     ClientPlayNetworking.send(new CrimsonNetworking.AbilityUsePayload(99));
                     this.close();
@@ -78,31 +75,25 @@ public class GauntletScreen extends Screen {
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         this.renderBackground(context, mouseX, mouseY, delta);
-        animProgress = Math.min(1.0f, animProgress + delta * 0.15f);
 
         int panelW = 340;
         int panelH = 220;
         int left = (this.width - panelW) / 2;
         int top = (this.height - panelH) / 2;
 
-        // Outer crimson glow border
         context.fill(left - 3, top - 3, left + panelW + 3, top + panelH + 3, 0xCC990014);
         context.fill(left - 1, top - 1, left + panelW + 1, top + panelH + 1, 0xFFFF1A35);
-
-        // Dark obsidian-crimson gradient background
         context.fillGradient(left, top, left + panelW, top + panelH, 0xEE180408, 0xEE0B0204);
 
-        // Header bar
         context.fillGradient(left, top, left + panelW, top + 30, 0xFF66000E, 0xFF2B0308);
         context.drawCenteredTextWithShadow(
                 this.textRenderer,
-                Text.literal("§4§lCRIMSON STORM §8| §cУПРАВЛЕНИЕ ПЕРЧАТКОЙ"),
+                Text.literal("§4§lCRIMSON STORM §8| §cБАГРОВЫЙ АВТОМЕЙЛ"),
                 left + panelW / 2,
                 top + 11,
                 0xFFFFFF
         );
 
-        // Left showcase box for the 3D Gauntlet
         int boxLeft = left + 20;
         int boxTop = top + 45;
         int boxW = 92;
@@ -110,17 +101,16 @@ public class GauntletScreen extends Screen {
         context.fill(boxLeft - 1, boxTop - 1, boxLeft + boxW + 1, boxTop + boxH + 1, 0xAAFF1A35);
         context.fillGradient(boxLeft, boxTop, boxLeft + boxW, boxTop + boxH, 0xFF24050B, 0xFF120205);
 
-        // Render scaled Gauntlet item inside the showcase box
         context.getMatrices().push();
         context.getMatrices().translate(boxLeft + 46, boxTop + 48, 100);
-        context.getMatrices().scale(3.4f, 3.4f, 3.4f);
+        context.getMatrices().scale(3.0f, 3.0f, 3.0f);
         context.drawItem(new ItemStack(CrimsonStormMod.CRIMSON_GAUNTLET), -8, -8);
         context.getMatrices().pop();
 
         boolean equipped = CrimsonStormClient.isLocalPlayerEquipped();
         context.drawCenteredTextWithShadow(
                 this.textRenderer,
-                Text.literal(equipped ? "§a● НАДЕТА НА РУКУ" : "§7○ НЕ НАДЕТА"),
+                Text.literal(equipped ? "§a● УСТАНОВЛЕН" : "§7○ СНЯТ"),
                 boxLeft + boxW / 2,
                 boxTop + 92,
                 0xFFFFFF

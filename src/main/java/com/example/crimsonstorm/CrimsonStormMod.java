@@ -43,7 +43,6 @@ public class CrimsonStormMod implements ModInitializer {
             entries.add(CRIMSON_GAUNTLET);
         });
 
-        // Sync equipped gauntlets when a player joins or respawns
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             CrimsonNetworking.broadcastEquipSync(server);
         });
@@ -54,7 +53,6 @@ public class CrimsonStormMod implements ModInitializer {
             }
         });
 
-        // Empty-hand punches deal bonus crimson lightning damage when gauntlet is equipped on the arm!
         AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
             if (!world.isClient && player instanceof ServerPlayerEntity sp && entity instanceof LivingEntity target) {
                 if (sp.getMainHandStack().isEmpty() && GauntletStateManager.isEquipped(sp)) {
@@ -66,6 +64,6 @@ public class CrimsonStormMod implements ModInitializer {
             return ActionResult.PASS;
         });
 
-        LOGGER.info("Crimson Storm v6 initialized (Slotless Hand-Mounted Gauntlet + Custom GUI)!");
+        LOGGER.info("Crimson Storm v7 initialized (Crimson Automail Arm + Custom GUI + 10s Time Stop)!");
     }
 }

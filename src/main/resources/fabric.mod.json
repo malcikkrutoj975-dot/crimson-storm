@@ -3,7 +3,7 @@
   "id": "crimsonstorm",
   "version": "${version}",
   "name": "Crimson Storm",
-  "description": "Slotless Hand-Mounted Crimson Storm Gauntlet with 3D hand rendering, custom GUI screen (C), and 10s Crimson Time Stop (X).",
+  "description": "Crimson Automail Arm Gauntlet (shoulder, elbow joint, segmented forearm, articulated knuckles) with 10s Crimson Time Stop (X) and custom GUI (C).",
   "authors": [
     "CrimsonStorm"
   ],

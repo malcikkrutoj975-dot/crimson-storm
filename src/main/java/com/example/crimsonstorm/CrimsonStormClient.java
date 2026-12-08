@@ -107,7 +107,7 @@ public class CrimsonStormClient implements ClientModInitializer {
                 if (isLocalPlayerEquipped()) {
                     client.setScreen(new GauntletScreen());
                 } else {
-                    client.player.sendMessage(Text.literal("§7Возьми перчатку в руку и нажми §cПКМ§7, чтобы надеть её!"), true);
+                    client.player.sendMessage(Text.literal("§7Возьми автомейл в руку и нажми §cПКМ§7, чтобы надеть его!"), true);
                 }
             }
 
@@ -125,7 +125,6 @@ public class CrimsonStormClient implements ClientModInitializer {
             }
         });
 
-        // HUD Overlay: Crimson World Tint during Time Stop + Mini Gauntlet Indicator in bottom-right
         HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
             int w = drawContext.getScaledWindowWidth();
             int h = drawContext.getScaledWindowHeight();
@@ -144,7 +143,7 @@ public class CrimsonStormClient implements ClientModInitializer {
                 drawContext.drawItem(new ItemStack(CrimsonStormMod.CRIMSON_GAUNTLET), badgeX + 3, badgeY + 4);
                 drawContext.drawTextWithShadow(
                         MinecraftClient.getInstance().textRenderer,
-                        Text.literal("§4ПЕРЧАТКА §7[C]"),
+                        Text.literal("§4АВТОМЕЙЛ §7[C]"),
                         badgeX + 23,
                         badgeY + 8,
                         0xFFFFFF

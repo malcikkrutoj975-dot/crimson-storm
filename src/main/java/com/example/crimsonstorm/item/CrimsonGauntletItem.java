@@ -36,7 +36,6 @@ public class CrimsonGauntletItem extends Item {
         return true;
     }
 
-    // Right-click equips the gauntlet directly onto the player's arm without occupying any inventory/armor slots!
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
@@ -153,8 +152,8 @@ public class CrimsonGauntletItem extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("§4ПКМ: §7Надеть перчатку на руку (без слотов!)"));
-        tooltip.add(Text.literal("§c[C]: §7Открыть интерфейс перчатки / снять"));
+        tooltip.add(Text.literal("§4ПКМ: §7Установить автомейл на руку (без слотов!)"));
+        tooltip.add(Text.literal("§c[C]: §7Открыть интерфейс автомейла / снять"));
         tooltip.add(Text.literal("§c[R]: §7Кровавый Шторм"));
         tooltip.add(Text.literal("§c[G]: §7Багровый Блиц-Шаг"));
         tooltip.add(Text.literal("§4[V]: §7Ульта — Багровый Катаклизм"));

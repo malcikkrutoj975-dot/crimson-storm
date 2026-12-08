@@ -70,7 +70,7 @@ public class GauntletStateManager extends PersistentState {
 
         GauntletStateManager state = getServerState(server);
         if (state.hasGauntletEquipped(player.getUuid())) {
-            player.sendMessage(Text.literal("§cПерчатка уже надета на правую руку! Нажми [C], чтобы открыть меню."), true);
+            player.sendMessage(Text.literal("§cАвтомейл уже установлен на правую руку! Нажми [C], чтобы открыть меню."), true);
             return;
         }
 
@@ -79,7 +79,7 @@ public class GauntletStateManager extends PersistentState {
         state.markDirty();
 
         player.getWorld().playSound(null, player.getBlockPos(), SoundEvents.ITEM_ARMOR_EQUIP_NETHERITE.value(), SoundCategory.PLAYERS, 1.2f, 0.75f);
-        player.sendMessage(Text.literal("§4§lБАГРОВАЯ ПЕРЧАТКА НАДЕТА НА РУКУ! §7Нажми §c[C] §7для интерфейса."), true);
+        player.sendMessage(Text.literal("§4§lБАГРОВЫЙ АВТОМЕЙЛ УСТАНОВЛЕН НА РУКУ! §7Нажми §c[C] §7для интерфейса."), true);
         CrimsonNetworking.broadcastEquipSync(server);
     }
 
@@ -89,7 +89,7 @@ public class GauntletStateManager extends PersistentState {
 
         GauntletStateManager state = getServerState(server);
         if (!state.hasGauntletEquipped(player.getUuid())) {
-            player.sendMessage(Text.literal("§7На руке сейчас нет перчатки."), true);
+            player.sendMessage(Text.literal("§7На руке сейчас нет автомейла."), true);
             return;
         }
 
@@ -102,7 +102,7 @@ public class GauntletStateManager extends PersistentState {
         }
 
         player.getWorld().playSound(null, player.getBlockPos(), SoundEvents.ITEM_ARMOR_EQUIP_IRON.value(), SoundCategory.PLAYERS, 1.0f, 0.7f);
-        player.sendMessage(Text.literal("§cПерчатка снята с руки и возвращена в инвентарь."), true);
+        player.sendMessage(Text.literal("§cАвтомейл снят с руки и возвращён в инвентарь."), true);
         CrimsonNetworking.broadcastEquipSync(server);
     }
 
