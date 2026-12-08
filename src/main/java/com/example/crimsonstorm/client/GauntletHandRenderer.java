@@ -14,8 +14,6 @@ import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.EntityType;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.Arm;
-import net.minecraft.util.math.RotationAxis;
 
 public class GauntletHandRenderer {
     private static final ItemStack GAUNTLET_STACK = new ItemStack(CrimsonStormMod.CRIMSON_GAUNTLET);
@@ -36,12 +34,10 @@ public class GauntletHandRenderer {
                             return;
                         }
 
-                        // Form-fitting basketball arm sleeve aligned to the player's right arm
                         matrices.push();
-                        this.getContextModel().setArmAngle(Arm.RIGHT, matrices);
-                        matrices.translate(-0.035f, 0.34f, 0.0f);
-                        matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(180.0f));
-                        matrices.scale(0.84f, 0.95f, 0.84f);
+                        this.getContextModel().rightArm.rotate(matrices);
+                        matrices.translate(0.0f, -0.38f, 0.0f);
+                        matrices.scale(0.94f, 0.96f, 0.94f);
 
                         MinecraftClient.getInstance().getItemRenderer().renderItem(
                                 player,

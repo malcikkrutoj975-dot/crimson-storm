@@ -1,14 +1,14 @@
 {
-  "credit": "Crimson Storm Basketball Compression Sleeve - Black and Crimson Lines",
+  "credit": "Crimson Storm Clean Vertical Compression Sleeve",
   "textures": {
     "0": "crimsonstorm:item/crimson_gauntlet",
     "particle": "crimsonstorm:item/crimson_gauntlet"
   },
   "elements": [
     {
-      "name": "sleeve_top_cuff",
-      "from": [5.75, 11.6, 5.75],
-      "to": [10.25, 12.2, 10.25],
+      "name": "sleeve_top_trim",
+      "from": [5.85, 10.6, 5.85],
+      "to": [10.15, 11.4, 10.15],
       "faces": {
         "north": { "uv": [0, 0, 16, 2], "texture": "#0" },
         "east": { "uv": [0, 0, 16, 2], "texture": "#0" },
@@ -19,9 +19,9 @@
       }
     },
     {
-      "name": "sleeve_upper_arm",
-      "from": [5.85, 8.2, 5.85],
-      "to": [10.15, 11.6, 10.15],
+      "name": "sleeve_bicep",
+      "from": [5.95, 7.6, 5.95],
+      "to": [10.05, 10.6, 10.05],
       "faces": {
         "north": { "uv": [0, 2, 16, 8], "texture": "#0" },
         "east": { "uv": [0, 2, 16, 8], "texture": "#0" },
@@ -32,9 +32,9 @@
       }
     },
     {
-      "name": "sleeve_elbow_flex",
-      "from": [5.9, 6.8, 5.9],
-      "to": [10.1, 8.2, 10.1],
+      "name": "sleeve_elbow",
+      "from": [6.0, 6.2, 6.0],
+      "to": [10.0, 7.6, 10.0],
       "faces": {
         "north": { "uv": [0, 8, 16, 11], "texture": "#0" },
         "east": { "uv": [0, 8, 16, 11], "texture": "#0" },
@@ -46,8 +46,8 @@
     },
     {
       "name": "sleeve_forearm",
-      "from": [5.8, 2.2, 5.8],
-      "to": [10.2, 6.8, 10.2],
+      "from": [5.9, 2.2, 5.9],
+      "to": [10.1, 6.2, 10.1],
       "faces": {
         "north": { "uv": [0, 11, 16, 15], "texture": "#0" },
         "east": { "uv": [0, 11, 16, 15], "texture": "#0" },
@@ -59,8 +59,8 @@
     },
     {
       "name": "sleeve_wrist_cuff",
-      "from": [5.75, 1.2, 5.75],
-      "to": [10.25, 2.2, 10.25],
+      "from": [5.85, 1.3, 5.85],
+      "to": [10.15, 2.2, 10.15],
       "faces": {
         "north": { "uv": [0, 0, 16, 2], "texture": "#0" },
         "east": { "uv": [0, 0, 16, 2], "texture": "#0" },
@@ -69,51 +69,38 @@
         "up": { "uv": [0, 0, 16, 16], "texture": "#0" },
         "down": { "uv": [0, 0, 16, 16], "texture": "#0" }
       }
-    },
-    {
-      "name": "sleeve_hand_wrap",
-      "from": [5.95, -0.4, 5.95],
-      "to": [10.05, 1.2, 10.05],
-      "faces": {
-        "north": { "uv": [0, 12, 16, 16], "texture": "#0" },
-        "east": { "uv": [0, 12, 16, 16], "texture": "#0" },
-        "south": { "uv": [0, 12, 16, 16], "texture": "#0" },
-        "west": { "uv": [0, 12, 16, 16], "texture": "#0" },
-        "up": { "uv": [0, 0, 16, 16], "texture": "#0" },
-        "down": { "uv": [0, 0, 16, 16], "texture": "#0" }
-      }
     }
   ],
   "display": {
     "thirdperson_righthand": {
-      "rotation": [90, 0, 0],
-      "translation": [0, 1.0, 1.2],
-      "scale": [0.92, 1.0, 0.92]
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.95, 1.0, 0.95]
     },
     "thirdperson_lefthand": {
-      "rotation": [90, 0, 0],
-      "translation": [0, 1.0, 1.2],
-      "scale": [0.92, 1.0, 0.92]
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
+      "scale": [0.95, 1.0, 0.95]
     },
     "firstperson_righthand": {
-      "rotation": [75, -10, 10],
-      "translation": [0.35, 1.8, -0.6],
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
       "scale": [0.95, 1.0, 0.95]
     },
     "firstperson_lefthand": {
-      "rotation": [75, 10, -10],
-      "translation": [-0.35, 1.8, -0.6],
+      "rotation": [0, 0, 0],
+      "translation": [0, 0, 0],
       "scale": [0.95, 1.0, 0.95]
     },
     "gui": {
       "rotation": [25, 215, -15],
-      "translation": [0, -0.6, 0],
+      "translation": [0, -0.5, 0],
       "scale": [0.85, 0.85, 0.85]
     },
     "ground": {
       "rotation": [0, 0, 0],
-      "translation": [0, 2.0, 0],
-      "scale": [0.7, 0.7, 0.7]
+      "translation": [0, 1.5, 0],
+      "scale": [0.75, 0.75, 0.75]
     },
     "fixed": {
       "rotation": [0, 180, 0],
