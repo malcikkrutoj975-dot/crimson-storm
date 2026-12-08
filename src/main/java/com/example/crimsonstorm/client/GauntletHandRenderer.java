@@ -36,11 +36,12 @@ public class GauntletHandRenderer {
                             return;
                         }
 
+                        // Compact, smaller scale so the crimson automail fits neatly on the arm
                         matrices.push();
                         this.getContextModel().setArmAngle(Arm.RIGHT, matrices);
-                        matrices.translate(-0.06f, 0.42f, 0.02f);
+                        matrices.translate(-0.02f, 0.28f, 0.01f);
                         matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(180.0f));
-                        matrices.scale(0.85f, 1.05f, 0.85f);
+                        matrices.scale(0.54f, 0.64f, 0.54f);
 
                         MinecraftClient.getInstance().getItemRenderer().renderItem(
                                 player,
