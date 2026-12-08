@@ -163,7 +163,7 @@ public class CrimsonGauntletItem extends Item {
         Vec3d center = player.getPos().add(0, 1.0, 0);
         double radius = 8.5;
 
-        Box box = new Box(center.subtract(radius), center.add(radius));
+        Box box = new Box(center.subtract(radius, radius, radius), center.add(radius, radius, radius));
         List<Entity> targets = world.getOtherEntities(player, box, e -> e instanceof LivingEntity le && le.isAlive());
 
         for (Entity e : targets) {
