@@ -3,7 +3,7 @@
   "id": "crimsonstorm",
   "version": "${version}",
   "name": "Crimson Storm",
-  "description": "Crimson Lightning Gauntlet with 3D model, devastating abilities, and 10-second Crimson Time Stop.",
+  "description": "Slotless Hand-Mounted Crimson Storm Gauntlet with 3D hand rendering, custom GUI screen (C), and 10s Crimson Time Stop (X).",
   "authors": [
     "CrimsonStorm"
   ],

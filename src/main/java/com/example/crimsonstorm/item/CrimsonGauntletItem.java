@@ -1,5 +1,6 @@
 package com.example.crimsonstorm.item;
 
+import com.example.crimsonstorm.data.GauntletStateManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LightningEntity;
@@ -35,25 +36,12 @@ public class CrimsonGauntletItem extends Item {
         return true;
     }
 
-    @Override
-    public boolean postHit(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        if (!attacker.getWorld().isClient) {
-            target.damage(attacker.getDamageSources().magic(), 8.0f);
-            target.setOnFireFor(3);
-            attacker.getWorld().playSound(null, target.getBlockPos(), SoundEvents.ENTITY_LIGHTNING_BOLT_IMPACT, SoundCategory.PLAYERS, 0.8f, 1.3f);
-        }
-        return super.postHit(stack, target, attacker);
-    }
-
+    // Right-click equips the gauntlet directly onto the player's arm without occupying any inventory/armor slots!
     @Override
     public TypedActionResult<ItemStack> use(World world, PlayerEntity user, Hand hand) {
         ItemStack stack = user.getStackInHand(hand);
         if (!world.isClient && user instanceof ServerPlayerEntity serverPlayer) {
-            if (user.isSneaking()) {
-                triggerJudgmentBolt(serverPlayer);
-            } else {
-                triggerCrimsonDash(serverPlayer);
-            }
+            GauntletStateManager.equipFromHand(serverPlayer, stack);
         }
         return TypedActionResult.success(stack, world.isClient());
     }
@@ -75,30 +63,7 @@ public class CrimsonGauntletItem extends Item {
         }
 
         sw.playSound(null, player.getBlockPos(), SoundEvents.ITEM_TRIDENT_RIPTIDE_3.value(), SoundCategory.PLAYERS, 1.0f, 0.8f);
-    }
-
-    public static void triggerJudgmentBolt(ServerPlayerEntity player) {
-        ServerWorld sw = player.getServerWorld();
-        HitResult hit = player.raycast(24.0, 0.0f, false);
-        Vec3d targetPos = hit.getPos();
-
-        LightningEntity bolt = EntityType.LIGHTNING_BOLT.create(sw);
-        if (bolt != null) {
-            bolt.refreshPositionAfterTeleport(targetPos);
-            bolt.setCosmetic(true);
-            sw.spawnEntity(bolt);
-        }
-
-        double radius = 4.5;
-        Box box = new Box(targetPos.subtract(radius, radius, radius), targetPos.add(radius, radius, radius));
-        for (LivingEntity target : sw.getEntitiesByClass(LivingEntity.class, box, e -> e != player)) {
-            target.damage(player.getDamageSources().lightningBolt(), 18.0f);
-            target.setOnFireFor(5);
-            Vec3d push = target.getPos().subtract(targetPos).normalize();
-            target.takeKnockback(2.0, -push.x, -push.z);
-        }
-
-        sw.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_LIGHTNING_BOLT_THUNDER, SoundCategory.PLAYERS, 1.2f, 0.7f);
+        player.sendMessage(Text.literal("§4Алый Рывок!"), true);
     }
 
     public static void triggerBloodStorm(ServerPlayerEntity player) {
@@ -188,8 +153,8 @@ public class CrimsonGauntletItem extends Item {
 
     @Override
     public void appendTooltip(ItemStack stack, TooltipContext context, List<Text> tooltip, TooltipType type) {
-        tooltip.add(Text.literal("§4ПКМ: §7Алый Рывок"));
-        tooltip.add(Text.literal("§4Shift + ПКМ: §7Молния Суда"));
+        tooltip.add(Text.literal("§4ПКМ: §7Надеть перчатку на руку (без слотов!)"));
+        tooltip.add(Text.literal("§c[C]: §7Открыть интерфейс перчатки / снять"));
         tooltip.add(Text.literal("§c[R]: §7Кровавый Шторм"));
         tooltip.add(Text.literal("§c[G]: §7Багровый Блиц-Шаг"));
         tooltip.add(Text.literal("§4[V]: §7Ульта — Багровый Катаклизм"));
