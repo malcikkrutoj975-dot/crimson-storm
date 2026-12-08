@@ -74,7 +74,7 @@ public class CrimsonGauntletItem extends Item {
             target.takeKnockback(1.2, -look.x, -look.z);
         }
 
-        sw.playSound(null, player.getBlockPos(), SoundEvents.ENTITY_TRIDENT_RIPTIDE_3.value(), SoundCategory.PLAYERS, 1.0f, 0.8f);
+        sw.playSound(null, player.getBlockPos(), SoundEvents.ITEM_TRIDENT_RIPTIDE_3.value(), SoundCategory.PLAYERS, 1.0f, 0.8f);
     }
 
     public static void triggerJudgmentBolt(ServerPlayerEntity player) {
