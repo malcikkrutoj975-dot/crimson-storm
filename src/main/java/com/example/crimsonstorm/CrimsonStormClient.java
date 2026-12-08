@@ -1,80 +1,91 @@
 package com.example.crimsonstorm;
 
-import com.example.crimsonstorm.effect.CrimsonLightningRenderer;
-import com.example.crimsonstorm.item.CrimsonGauntletItem;
-import com.example.crimsonstorm.network.AbilityActionPayload;
-import com.example.crimsonstorm.network.LightningBurstPayload;
+import com.example.crimsonstorm.network.CrimsonNetworking;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
 public class CrimsonStormClient implements ClientModInitializer {
 
-    public static KeyBinding NOVA_KEY;
-    public static KeyBinding FLASH_STEP_KEY;
-    public static KeyBinding CATACLYSM_KEY;
+    private static KeyBinding stormKey;
+    private static KeyBinding blitzKey;
+    private static KeyBinding cataclysmKey;
+    private static KeyBinding timeStopKey;
+
+    public static int clientTimeStopTicks = 0;
 
     @Override
     public void onInitializeClient() {
-        NOVA_KEY = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.crimsonstorm.nova",
+        stormKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.crimsonstorm.storm",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_R,
-                "category.crimsonstorm.main"
+                "category.crimsonstorm.keys"
         ));
 
-        FLASH_STEP_KEY = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.crimsonstorm.flash_step",
+        blitzKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.crimsonstorm.blitz",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_G,
-                "category.crimsonstorm.main"
+                "category.crimsonstorm.keys"
         ));
 
-        CATACLYSM_KEY = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+        cataclysmKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.crimsonstorm.cataclysm",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_V,
-                "category.crimsonstorm.main"
+                "category.crimsonstorm.keys"
         ));
 
-        ClientPlayNetworking.registerGlobalReceiver(LightningBurstPayload.ID, (payload, context) ->
-                context.client().execute(() -> CrimsonLightningRenderer.spawnBolt(
-                        payload.start(),
-                        payload.end(),
-                        payload.mode(),
-                        payload.intensity()
-                ))
-        );
+        timeStopKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
+                "key.crimsonstorm.timestop",
+                InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_X,
+                "category.crimsonstorm.keys"
+        ));
 
-        WorldRenderEvents.AFTER_ENTITIES.register(CrimsonLightningRenderer::onWorldRender);
-        HudRenderCallback.EVENT.register((drawContext, renderCounter) ->
-                CrimsonLightningRenderer.renderHudFlash(drawContext, renderCounter.getTickDelta(true))
-        );
+        ClientPlayNetworking.registerGlobalReceiver(CrimsonNetworking.TimeStopSyncPayload.ID, (payload, context) -> {
+            context.client().execute(() -> {
+                clientTimeStopTicks = payload.remainingTicks();
+            });
+        });
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            if (clientTimeStopTicks > 0) {
+                clientTimeStopTicks--;
+            }
+
             if (client.player == null) return;
 
-            CrimsonLightningRenderer.tickClientAura(client);
-
-            boolean holdingGauntlet = client.player.getMainHandStack().getItem() instanceof CrimsonGauntletItem
-                    || client.player.getOffHandStack().getItem() instanceof CrimsonGauntletItem;
-
-            if (!holdingGauntlet) return;
-
-            if (NOVA_KEY.wasPressed()) {
-                ClientPlayNetworking.send(new AbilityActionPayload(1));
+            while (stormKey.wasPressed()) {
+                ClientPlayNetworking.send(new CrimsonNetworking.AbilityUsePayload(1));
             }
-            if (FLASH_STEP_KEY.wasPressed()) {
-                ClientPlayNetworking.send(new AbilityActionPayload(2));
+            while (blitzKey.wasPressed()) {
+                ClientPlayNetworking.send(new CrimsonNetworking.AbilityUsePayload(2));
             }
-            if (CATACLYSM_KEY.wasPressed()) {
-                ClientPlayNetworking.send(new AbilityActionPayload(3));
+            while (cataclysmKey.wasPressed()) {
+                ClientPlayNetworking.send(new CrimsonNetworking.AbilityUsePayload(3));
+            }
+            while (timeStopKey.wasPressed()) {
+                ClientPlayNetworking.send(new CrimsonNetworking.AbilityUsePayload(4));
+            }
+        });
+
+        // Fullscreen crimson world tint during Time Stop
+        HudRenderCallback.EVENT.register((drawContext, tickCounter) -> {
+            if (clientTimeStopTicks > 0) {
+                int w = drawContext.getScaledWindowWidth();
+                int h = drawContext.getScaledWindowHeight();
+                // Deep crimson overlay across the entire screen
+                drawContext.fill(0, 0, w, h, 0x58B80014);
+                // Darker crimson border vignette
+                drawContext.fill(0, 0, w, 12, 0x8866000A);
+                drawContext.fill(0, h - 12, w, h, 0x8866000A);
             }
         });
     }

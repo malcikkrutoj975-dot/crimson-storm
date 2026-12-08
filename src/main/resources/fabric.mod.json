@@ -3,9 +3,9 @@
   "id": "crimsonstorm",
   "version": "${version}",
   "name": "Crimson Storm",
-  "description": "100% custom OpenGL 3D crimson lightning VFX, energy shards, ground shockwaves, impact flashes, and anime combat abilities for Minecraft 1.21.1 (Zero vanilla particles).",
+  "description": "Crimson Lightning Gauntlet with 3D model, devastating abilities, and 10-second Crimson Time Stop.",
   "authors": [
-    "CrimsonStormDev"
+    "CrimsonStorm"
   ],
   "license": "MIT",
   "environment": "*",
@@ -18,7 +18,7 @@
     ]
   },
   "depends": {
-    "fabricloader": ">=0.16.9",
+    "fabricloader": ">=0.16.0",
     "minecraft": "~1.21.1",
     "java": ">=21",
     "fabric-api": "*"

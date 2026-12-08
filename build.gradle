@@ -11,6 +11,8 @@ base {
 }
 
 repositories {
+    maven { url = "https://maven.fabricmc.net/" }
+    mavenCentral()
 }
 
 dependencies {
@@ -22,6 +24,7 @@ dependencies {
 
 processResources {
     inputs.property "version", project.version
+    filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
         expand "version": project.version
