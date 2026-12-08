@@ -26,7 +26,7 @@ public class CrimsonSleeveScreen extends Screen {
     };
 
     public CrimsonSleeveScreen() {
-        super(Text.literal("CRIMSON STORM // OS v14"));
+        super(Text.literal("CRIMSON STORM // OS v15"));
     }
 
     @Override
@@ -48,14 +48,14 @@ public class CrimsonSleeveScreen extends Screen {
 
             final String actionId = ABILITY_KEYS[i];
             this.addDrawableChild(ButtonWidget.builder(Text.literal(ABILITY_LABELS[i]), button -> {
-                CrimsonStormClient.triggerAbilityFromUi(actionId);
+                CrimsonStormClient.requestAbility(actionId);
                 this.close();
             }).dimensions(bx, by, btnW, btnH).build());
         }
 
         int bottomY = top + panelH - 30;
         this.addDrawableChild(ButtonWidget.builder(Text.literal("§cСнять / Переключить Рукавник"), button -> {
-            CrimsonStormClient.toggleEquipFromUi();
+            CrimsonStormClient.requestToggleEquip();
             this.close();
         }).dimensions(left + 12, bottomY, (panelW - 36) / 2, 20).build());
 
